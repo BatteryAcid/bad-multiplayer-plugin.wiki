@@ -19,6 +19,8 @@ There are two main components to make this plugin work:
 # Instructions
 
 Complete the following steps:
+> Make sure you enable the plugin after installing!
+
 1. [Set Game Scenes](#set-game-scenes)
 2. [Setup Host and Join game paths](#setup-host-and-join-game-paths)
 
