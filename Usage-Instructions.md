@@ -14,7 +14,7 @@ There are two main components to make this plugin work:
 2. [BADMatchHandler](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/bad_match_handler.gd) (Node)
     - Provides methods for common functionality like readying a player before the match, getting the player's spawn point, or connecting menu signals to access match specific items, etc.
 
-### Instructions
+# Instructions
 
 Complete the following steps:
 1. [Set Game Scenes](#set-game-scenes)
@@ -26,7 +26,7 @@ If you want to run a Dedicated Server check here:
 ***
 
 
-# Set Game Scenes
+## Set Game Scenes
 
 > [!NOTE]
 > This plugin assumes your game has a _main menu_, _loading_, and _game scene_.
@@ -44,7 +44,7 @@ Inform `BADMP` which scenes correspond to the main, loading and game scenes resp
 
 ***
 
-# Setup Host and Join game paths
+## Setup Host and Join game paths
 
 The plugin assumes two entry points to start a game:
 
@@ -81,7 +81,7 @@ func _on_join_options_submitted(configs_join: BADNetworkConnectionConfigs):
     BADMP.join_game(configs_join)
 ```
 
-### Dedicated Server
+## Dedicated Server
 
 If you want to build a dedicated server, use the `BADMP.is_dedicated_server()` check when your main scene starts:
 
