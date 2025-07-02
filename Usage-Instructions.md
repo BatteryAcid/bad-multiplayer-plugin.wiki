@@ -101,5 +101,20 @@ _Why do I have lag?_
   - [Netfox is an excellent solution for this!](https://github.com/foxssake/netfox)
 
 
-TODO: for BADMatchHandler:  
-- Create a script, extend from `BADMatchHandler`, and attach it to a `Node` in your game scene.
+***
+
+### TODO: 
+- BADMatchHandler:  
+    - Create a script, extend from `BADMatchHandler`, and attach it to a `Node` in your game scene.
+- Review common BADMP functions:
+    - is_game_over
+    - player_respawned
+    - player_killed (may change this to player action)
+    - get_next_spawn_location
+    - exit_gameplay_load_main_menu
+- Future:
+    - how to add more scenes
+    - how to add more network types
+
+
+
