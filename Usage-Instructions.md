@@ -7,7 +7,7 @@ Notes:
 
 # Usage
 
-There are main components to make this plugin work:
+There are two main components to make this plugin work:
 
 1. [BADMP](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/autoloads/bad_mp.gd) (Autoloader)
     - The main way to access the plugin's functionality.
@@ -37,13 +37,48 @@ Inform `BADMP` which scenes correspond to the main, loading and game scenes resp
     BADMP.add_scene(BADSceneManager.LOADING, "res://examples/basic_multiplayer/loading.tscn")
 ```
 
+***
+
+### Setup Host and Join game paths
+
 The plugin assumes two entry points to start a game:
-- host_game
-  - This is where you want
-- join_game
 
+```GDScript
+    # Example Host ENet configs. ENet port defaults to 8080, in this plugin.
+    var configs_host = BADNetworkConnectionConfigs.new(BADMP.AvailableNetworks.ENET, "localhost")
+    BADMP.host_game(configs_host)
 
+    # Example Join ENet configs for a client
+    var configs_join = BADNetworkConnectionConfigs.new(BADMP.AvailableNetworks.ENET, "localhost", 8080)
+    BADMP.join_game(configs_join)
+```
 
+These functions will establish a host/dedicated-server or join a game based on selected network type.
+- This is nice because it doesn't matter what network type is selected, it uses the same function call.
+- The only difference is the options that are passed in: `BADNetworkConnectionConfigs` 
+
+> [!NOTE]
+> Currently only ENet (local or dedicated server) or Offline is supported. Noray is coming soon, with plans to support Steam Multiplayer Peer in the near future!
+
+Once you build out your menu system for selecting a network type (or maybe you'll only support one), the buttons to start a host (or dedicated server) or join a game should be wired to call `BADMP.host_game(configs)` or `BADMP.join_game(configs)` respectively.
+
+> [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/basic_multiplayer/scripts/main.gd)
+
+```GDScript
+# Host example
+func _on_host_options_submitted(configs_host: BADNetworkConnectionConfigs):
+    print("On host configs submitted")
+    BADMP.host_game(configs_host)
+
+# Join example
+func _on_join_options_submitted(configs_join: BADNetworkConnectionConfigs):
+    print("On join configs submitted")
+    BADMP.join_game(configs_join)
+```
+
+# TODO
+
+- address dedicated server
 
 # Troubleshooting
 
