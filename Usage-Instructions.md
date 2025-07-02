@@ -1,11 +1,11 @@
-# Usage Instructions
-
-Notes:  
-- [Example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/tree/main/examples/basic_multiplayer)
-- Assumes game has the following scene flow: [MainMenu -> Loading -> Game]
+### Before you start
+  
+- [Example implementation available here](https://github.com/BatteryAcid/bad-multiplayer-plugin/tree/main/examples/basic_multiplayer)
+- Assumes game has the following scene flow: 
+  - `[MainMenu -> Loading -> Game]`
   - Since this currently is made for match based games, it supports a menu overlay between matches versus changing to a whole new scene.
 
-# Usage
+### Overview
 
 There are two main components to make this plugin work:
 
@@ -14,14 +14,19 @@ There are two main components to make this plugin work:
 2. [BADMatchHandler](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/bad_match_handler.gd) (Node)
     - Provides methods for common functionality like readying a player before the match, getting the player's spawn point, or connecting menu signals to access match specific items, etc.
 
-TODO: for BADMatchHandler:  
-- Create a script, extend from `BADMatchHandler`, and attach it to a `Node` in your game scene.
+### Instructions
 
+Complete the following steps:
+1. [Set Game Scenes](#set-game-scenes)
+2. [Setup Host and Join game paths](#setup-host-and-join-game-paths)
+
+If you want to run a Dedicated Server check here:
+- [Dedicated server support](#dedicated-server)
 
 ***
 
 
-### Set Game Scenes
+# Set Game Scenes
 
 > [!NOTE]
 > This plugin assumes your game has a _main menu_, _loading_, and _game scene_.
@@ -39,7 +44,7 @@ Inform `BADMP` which scenes correspond to the main, loading and game scenes resp
 
 ***
 
-### Setup Host and Join game paths
+# Setup Host and Join game paths
 
 The plugin assumes two entry points to start a game:
 
@@ -76,9 +81,17 @@ func _on_join_options_submitted(configs_join: BADNetworkConnectionConfigs):
     BADMP.join_game(configs_join)
 ```
 
-# TODO
+### Dedicated Server
 
-- address dedicated server
+If you want to build a dedicated server, use the `BADMP.is_dedicated_server()` check when your main scene starts:
+
+> [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/basic_multiplayer/scripts/main.gd)
+```GDScript
+if BADMP.is_dedicated_server():
+    print("Starting dedicated server build")
+    # NOTE: only supports ENet dedicated server builds
+    BADMP.host_game(BADNetworkConnectionConfigs.new(BADMP.AvailableNetworks.ENET, "localhost"))
+```
 
 # Troubleshooting
 
@@ -86,3 +99,7 @@ _Why do I have lag?_
 - For games that synchronize player movement and action, you will likely need some form of lag compensation.
   - You may not notice latency issues until you move away from local testing. Always make sure to test this early on and integrate your lag compensation from the beginning. This will save you a lot of headaches!
   - [Netfox is an excellent solution for this!](https://github.com/foxssake/netfox)
+
+
+TODO: for BADMatchHandler:  
+- Create a script, extend from `BADMatchHandler`, and attach it to a `Node` in your game scene.
