@@ -1,3 +1,5 @@
+Use the `Documentation` sidebar for navigating the docs
+
 # Before you start
   
 - [Example implementation available here](https://github.com/BatteryAcid/bad-multiplayer-plugin/tree/main/examples/basic_multiplayer)
