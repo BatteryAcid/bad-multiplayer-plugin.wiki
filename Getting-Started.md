@@ -1,4 +1,4 @@
-Use the `Documentation` sidebar for navigating the docs
+Use the `Documentation` sidebar to navigate the docs
 
 # Before you start
   
