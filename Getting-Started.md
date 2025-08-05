@@ -1,19 +1,30 @@
-### Before you start
+# Before you start
   
 - [Example implementation available here](https://github.com/BatteryAcid/bad-multiplayer-plugin/tree/main/examples/basic_multiplayer)
 - Assumes game has the following scene flow: 
   - `[MainMenu -> Loading -> Game]`
   - Since this currently is made for match based games, it supports a menu overlay between matches versus changing to a whole new scene.
 
-### Overview
+# Installation
 
-There are two main components to make this plugin work:
+Install the extension from the `AssetLib` tab in the Godot editor, search for `BAD Multiplayer`:
+* https://godotengine.org/asset-library/asset/4123
 
-1. [BADMP](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/autoloads/bad_mp.gd) (Autoloader)
+# Overview
+
+There are two main components that make this plugin work:
+- BADMP (Autoloader)
+- BADMatchActionHandler (Node)
+
+
+
+1. [BADMP](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMP) (Autoloader)
     - The main way to access the plugin's functionality.
-2. [BADMatchHandler](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/match_actions/bad_match_action_handler.gd) (Node)
+    - [BADMP Script](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/autoloads/bad_mp.gd)
+2. [BADMatchActionHandler](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMatchActionHandler) (Node)
     - Provides methods for common functionality like readying a player before the match, getting the player's spawn point, or connecting menu signals to access match specific items, etc.
     - This also handles custom actions that the match may need like when a player is killed or after a player is respawned.
+    - [BADMatchActionHandler Script](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/match_actions/bad_match_action_handler.gd)
 
 ***
 
