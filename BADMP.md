@@ -20,7 +20,7 @@ Inform `BADMP` which scenes correspond to the main, loading and game scenes resp
 - This code should run before you access any multiplayer functionality.
 - In the example, this is in the `_ready()` function of the `main` scene script. The same `main` scene that represents the main menu set below.
 
-> [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/basic_multiplayer/scripts/main.gd)
+> [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/basic_multiplayer/scripts/main_menu.gd)
 ```GDScript
     BADMP.add_scene(BADSceneManager.MAIN, "res://examples/basic_multiplayer/main.tscn")
     BADMP.add_scene(BADSceneManager.GAME, "res://examples/basic_multiplayer/game.tscn")
@@ -50,7 +50,7 @@ These functions will establish a host/dedicated-server or join a game based on s
 
 Once you build out your menu system for selecting a network type (or maybe you'll only support one), the buttons to start a host (or dedicated server) or join a game should be wired to call `BADMP.host_game(configs)` or `BADMP.join_game(configs)` respectively.
 
-> [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/basic_multiplayer/scripts/main.gd)
+> [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/basic_multiplayer/scripts/main_menu.gd)
 
 ```GDScript
 # Host example
@@ -68,7 +68,7 @@ func _on_join_options_submitted(configs_join: BADNetworkConnectionConfigs):
 
 If you want to build a dedicated server, use the `BADMP.is_dedicated_server()` check when your main scene starts:
 
-> [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/basic_multiplayer/scripts/main.gd)
+> [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/basic_multiplayer/scripts/main_menu.gd)
 ```GDScript
 if BADMP.is_dedicated_server():
     print("Starting dedicated server build")
