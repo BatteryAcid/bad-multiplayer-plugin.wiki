@@ -17,7 +17,7 @@ There are two main components to make this plugin work:
 
 ***
 
-# Instructions
+# Setup
 
 Complete the following steps:
 > Make sure you enable the plugin after installing!
