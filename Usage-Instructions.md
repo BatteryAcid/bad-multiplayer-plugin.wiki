@@ -11,8 +11,9 @@ There are two main components to make this plugin work:
 
 1. [BADMP](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/autoloads/bad_mp.gd) (Autoloader)
     - The main way to access the plugin's functionality.
-2. [BADMatchHandler](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/bad_match_handler.gd) (Node)
+2. [BADMatchHandler](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/match_actions/bad_match_action_handler.gd) (Node)
     - Provides methods for common functionality like readying a player before the match, getting the player's spawn point, or connecting menu signals to access match specific items, etc.
+    - This also handles custom actions that the match may need like when a player is killed or after a player is respawned.
 
 ***
 
