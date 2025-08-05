@@ -65,7 +65,7 @@ func _on_join_options_submitted(configs_join: BADNetworkConnectionConfigs):
     BADMP.join_game(configs_join)
 ```
 
-## Dedicated Server
+# Dedicated Server
 
 If you want to build a dedicated server, use the `BADMP.is_dedicated_server()` check when your main scene starts:
 
