@@ -1,3 +1,3 @@
 # Documentation 
-* [Getting Started](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/Usage-Instructions)
+* [Getting Started](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/Getting-Started)
 * [BADMatchActionHandler](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMatchActionHandler)
