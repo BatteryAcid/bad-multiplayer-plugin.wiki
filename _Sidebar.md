@@ -3,3 +3,4 @@
 * [Getting Started](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/Getting-Started)
 * [BADMP](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMP)
 * [BADMatchActionHandler](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMatchActionHandler)
+* [Troubleshooting](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/Troubleshooting)
