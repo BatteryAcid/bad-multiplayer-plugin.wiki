@@ -1,7 +1,7 @@
 Welcome to the bad-multiplayer-plugin wiki!
 
 # How to use BAD Multiplayer
-- [Usage Instructions](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/Usage-Instructions)
+- [Getting Started](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/Usage-Instructions)
 
 # Pages
 
