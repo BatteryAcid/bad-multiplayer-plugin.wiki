@@ -2,11 +2,11 @@
 >
 > [Source Script](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/match_actions/bad_match_action_handler.gd)
 
-The `BADMatchActionHandler` is a Node/Tool used to handle common functionality and custom actions that may happen during game play. This Node will be added to your game play scene.
+The `BADMatchActionHandler` is a Node/Tool used to manage Player setup when connecting or disconnecting to/from the game. Also facilitates the execution of custom actions that may happen during game play. This Node will be added to your game play scene.
 
-> [!TIP]
-> For the complete usage details of `BADMatchActionHandler`:
-> [Usage Overview](#usage-overview)
+- [Get started here](#setup)
+- [For complete usage details, review the **Usage Overview** section below](#usage-overview)
+
 
 ***
 
@@ -44,7 +44,7 @@ Complete the following:
 3. **REQUIRED** Retrieve the player's spawn location (customizable)
 4. Track game state (game over, game play active, etc)
 5. Perform custom match actions (player killed, player respawned, etc)
- 
+6. A good place to handle connecting menu signals
 
 
 ### 1. Manage adding and removing players to/from the game.  
