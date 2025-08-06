@@ -24,8 +24,7 @@ There are two main components that make this plugin work:
     - [BADMatchActionHandler Script](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/match_actions/bad_match_action_handler.gd)
 
 # Before you start
-  
-- [Example implementation available here](https://github.com/BatteryAcid/bad-multiplayer-plugin/tree/main/examples/basic_multiplayer)
+
 - Assumes game has the following scene flow: 
   - `[MainMenu -> Loading -> Game]`
   - Since this currently is made for match based games, it supports a menu overlay between matches versus changing to a whole new scene.
@@ -35,3 +34,19 @@ There are two main components that make this plugin work:
 # Getting Started
 1. [Follow the "Setup" Instructions for BADMP](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMP#setup)
 2. [Follow the "Setup" Instructions for BADMatchActionHandler](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMatchActionHandler#setup)
+3. [Check out the Getting Started example](https://github.com/BatteryAcid/bad-multiplayer-plugin/tree/main/examples/getting_started)
+    - A very straightforward demonstration of how to get multiplayer up and running with the BAD Multiplayer plugin!
+    
+> [!TIP]
+> To run the examples, clone this project, open the `main_menu` scene for the respective example, and hit the `Run Current Scene` button.
+
+# Next Steps
+
+Once you've got the `Getting Started` example working, check out the more advanced [Basic Multiplayer example](https://github.com/BatteryAcid/bad-multiplayer-plugin/tree/main/examples/basic_multiplayer):
+  - a complete game that tracks score and how it determines the winner
+  - demonstrates how to use BADMatchActions to handle custom actions during the match
+  - how to build a menu for selecting different network types
+  - how to setup a menu for use during game play
+  - exercises more BADMP and BADMatchActionHandler functionalities
+
+
