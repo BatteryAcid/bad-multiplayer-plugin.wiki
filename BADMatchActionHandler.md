@@ -40,7 +40,9 @@ Complete the following:
 > [!WARNING]
 > Some of the functionality should be accessed from the `BADMP` autoload. I'll try to indicate where relevant, but feel free to look over the [BADMP script](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/autoloads/bad_mp.gd#L13) to see where it uses `_match_action_handler`.
 
-## Main Responsibilities
+## Main Concepts
+
+This isn't a step-by-step guide, just a review of how `BADMatchActionHandler` _can_ be used. The only thing that is required is the above [Setup](#setup), which includes overriding the `get_spawn_point` function.
 
 1. [Manage adding/removing a player to/from a game scene](#1-manage-adding-and-removing-players-tofrom-the-game)
 2. [Readying a player (set custom properties before spawn)](#2-ready-the-player-for-game-play)
