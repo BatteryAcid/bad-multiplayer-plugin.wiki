@@ -27,5 +27,5 @@ There are two main components that make this plugin work:
 ***
 
 # Getting Started
-1. [Follow the Setup Instructions for BADMP](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMP#setup)
-
+1. [Follow the "Setup" Instructions for BADMP](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMP#setup)
+2. [Follow the "Setup" Instructions for BADMatchActionHandler](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMatchActionHandler#setup)
