@@ -1,11 +1,10 @@
 Use the `Documentation` sidebar to navigate the docs
 
-# Before you start
-  
-- [Example implementation available here](https://github.com/BatteryAcid/bad-multiplayer-plugin/tree/main/examples/basic_multiplayer)
-- Assumes game has the following scene flow: 
-  - `[MainMenu -> Loading -> Game]`
-  - Since this currently is made for match based games, it supports a menu overlay between matches versus changing to a whole new scene.
+# Motivation
+
+This plugin provides a simple set of methods to host or join a game, respectively, regardless of network type. Eventually, the goal is to support additional network implementations other than ENet, like Noray, Steam, WebSockets, etc. The plugin hides the typical boilerplate needed to manage players connecting and disconnecting from the game, and exposes common functionalities through a simple set of methods.
+
+- Video guides here: TODO
 
 # Installation
 
@@ -23,6 +22,13 @@ There are two main components that make this plugin work:
     - Provides methods for common functionality like readying a player before the match, getting the player's spawn point, or connecting menu signals to access match specific items, etc.
     - This also handles custom actions that the match may need like when a player is killed or after a player is respawned.
     - [BADMatchActionHandler Script](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/match_actions/bad_match_action_handler.gd)
+
+# Before you start
+  
+- [Example implementation available here](https://github.com/BatteryAcid/bad-multiplayer-plugin/tree/main/examples/basic_multiplayer)
+- Assumes game has the following scene flow: 
+  - `[MainMenu -> Loading -> Game]`
+  - Since this currently is made for match based games, it supports a menu overlay between matches versus changing to a whole new scene.
 
 ***
 
