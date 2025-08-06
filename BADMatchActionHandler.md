@@ -1,8 +1,14 @@
-⭐️ Currently named BADMatchHandler ([there's an issue to fix name](https://github.com/BatteryAcid/bad-multiplayer-plugin/issues/6))
-
-[Source Script](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/match_actions/bad_match_action_handler.gd)
+> ⭐️ Currently named BADMatchHandler ([there's an issue to fix name](https://github.com/BatteryAcid/bad-multiplayer-plugin/issues/6))
+>
+> [Source Script](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/match_actions/bad_match_action_handler.gd)
 
 The `BADMatchActionHandler` is a Node/Tool used to handle common functionality and custom actions that may happen during game play. This Node will be added to your game play scene.
+
+> [!TIP]
+> For the complete usage details of `BADMatchActionHandler`:
+> [Usage Overview](#usage-overview)
+
+***
 
 # Setup
 
@@ -22,3 +28,45 @@ Complete the following:
 3. Finally, override the methods you wish to customize.  
     - At a minimum, override `get_spawn_point` to fit with your game type (3D/2D/etc), but here you can see it was necessary to customize the `ready_player` function as well, to determine which ship animation to set:
     - Looks like this:  <img width="1787" alt="BADMatchActionHandlerSetup" src="https://github.com/user-attachments/assets/797ba4eb-c940-4176-8ce6-179ba5f22876" />
+
+
+***
+
+# Usage Overview
+
+> [!IMPORTANT]
+> Generally, the default functionality reviewed below should work for your multiplayer setup, but you can always override it to support any needed customizations.  
+
+### Main Responsibilities
+
+1. Manage adding/removing and player to/from a game scene.
+2. Readying a player (set custom properties before spawn)
+3. **REQUIRED** Retrieve the player's spawn location (customizable)
+4. Track game state (game over, game play active, etc)
+5. Perform custom match actions (player killed, player respawned, etc)
+ 
+
+
+### 1. Manage adding and removing players to/from the game.  
+  - Track the list of active players in the game, accessed with `get_players_in_game`.
+  - Adds players to a `spawn_point`, same one used by a `MultiplayerSpawner` (to be setup by you).
+  - Override `add_player_to_game` and/or `remove_player_from_game` to customize this functionality. <br>
+  > Behind the scenes it leverages network events like `on_peer_join/leave`, `on_server_start/stop` to manage adding/removing players to the game respectively. `on_client_stop` to load the main menu when the client is disconnected.
+
+### 2. Ready the player for game play. 
+  - Called right before adding the `Player` to the `spawn_point`, so the `Player` will not be spawned yet. 
+  - Override `ready_player` to set custom `Player` properties. 
+  - Default functionality sets the name to the peer's `network_id`, the authority to 1 (server), and calls to `get_spawn_point`.
+
+### 3. **REQUIRED** Retrieves the `Player` spawn point.
+  - Make sure to override `get_spawn_point` to customize the returned spawn location, whether it's a `global_transform` or `Vector2/3`.
+  - The default returns nothing, so this must be overridden.
+
+### 4. Track the current game state like `game_play` or `game_over`.
+  - Can be customized using `set_match_state`.
+  - Use `is_match_state_active(state_to_check)` to check state against a given state.
+  - Use the `BADMP` autoload to retrieve the current state `BADMP.get_match_state()`.
+
+### 5. Perform custom match actions
+  - TODO
+
