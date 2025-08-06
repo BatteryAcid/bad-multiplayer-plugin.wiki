@@ -46,7 +46,7 @@ Complete the following:
 2. [Readying a player (set custom properties before spawn)](#2-ready-the-player-for-game-play)
 3. **REQUIRED** [Retrieve the player's spawn location (customizable)](#3-required-retrieves-the-player-spawn-point)
 4. [Track game state (game over, game play active, etc)](#4-track-the-current-game-state-like-game_play-or-game_over)
-5. [Perform custom match actions (player killed, player respawned, etc)](#5-perform-custom-match-actions)
+5. ⭐️ [Perform custom match actions (player killed, player respawned, etc)](#5-perform-custom-match-actions)
 6. [A good place to handle connecting menu signals](#6-connect-menu-signals)
 
 
