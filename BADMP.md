@@ -3,7 +3,6 @@
 # Setup
 
 Complete the following steps:
-> Make sure you enable the plugin after installing!
 
 1. [Set Game Scenes](#set-game-scenes)
 2. [Setup Host and Join game paths](#setup-host-and-join-game-paths)
@@ -21,7 +20,7 @@ Inform `BADMP` which scenes correspond to the main, loading and game scenes resp
 - This code should run before you access any multiplayer functionality.
 - In the example, this is in the `_ready()` function of the `main` scene script. The same `main` scene that represents the main menu set below.
 
-> [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/basic_multiplayer/scripts/main_menu.gd)
+> [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/getting_started/scripts/main_menu.gd#L4)
 ```GDScript
     BADMP.add_scene(BADSceneManager.MAIN, "res://examples/basic_multiplayer/main.tscn")
     BADMP.add_scene(BADSceneManager.GAME, "res://examples/basic_multiplayer/game.tscn")
@@ -64,6 +63,8 @@ func _on_join_options_submitted(configs_join: BADNetworkConnectionConfigs):
     print("On join configs submitted")
     BADMP.join_game(configs_join)
 ```
+
+***
 
 # Dedicated Server
 
