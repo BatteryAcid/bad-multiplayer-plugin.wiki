@@ -116,5 +116,23 @@ You may be wondering, what's a `BADMatchActionInfo`? That is for more advanced u
 
 ## Advanced `BADMatchAction` Usage
 
+See the full file below.
+
+- Here we grab a reference to `match_action_handler` so we can access exported properties like scores, titles/labels, UI panels, etc.
+- Also provides access to use the functions inside the match action handler like updating match state:
+    ```GDScript
+    @onready var _match_handler = get_match_action_handler()	
+    ```
+- The other big takeaway is the use of `BADMatchActionInfo` with a nested class. Do this when you need to pass some data as part of performing the match action. In this case I'm passing the `player_name`.
+- You must override the `init` function and call `super` with the name of the action.
+- This is how it's used:
+    - [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/6ec10fb554239adb67582ae3ab7580a78119c1d7/examples/basic_multiplayer/scripts/player.gd#L69)
+    ```GDScript
+    var action_info = PlayerKilledAction.PlayerKilledActionInfo.new(name)
+    BADMP.perform_match_action(action_info)
+    ```
+
+
 See the example implementation for PlayerKilledAction:
-- https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/6ec10fb554239adb67582ae3ab7580a78119c1d7/examples/basic_multiplayer/scripts/match_actions/player_killed_action.gd
+  - https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/basic_multiplayer/scripts/match_actions/player_killed_action.gd
+  - <img width="1050" alt="example implementation for PlayerKilledAction" src="https://github.com/user-attachments/assets/021ac350-b81e-4c0a-9a67-83c3c490b24b" />
