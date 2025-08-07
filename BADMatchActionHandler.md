@@ -105,4 +105,14 @@ One you have setup an implementation of `BADMatchActionHandler` in your game sce
   - Override the `perform(match_action_info: BADMatchActionInfo)` function with the logic needed for the event. 
     - This is called automatically when `BADMP.perform_match_action` is called with a action.
   - In the example above, I'm hiding the match scores panel once the player is respawned back into the game. 
+  - The action can be performed by calling:
+    - [example usage](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/6ec10fb554239adb67582ae3ab7580a78119c1d7/examples/basic_multiplayer/scripts/player.gd#L46)
+    ```GDScript
+      # Pass the class_name into a new BADMatchActionInfo to tell BADMP which action to perform
+      BADMP.perform_match_action(BADMatchActionInfo.new(&"PlayerRespawnedAction"))
+    ```
+
+You may be wondering, what's a `BADMatchActionInfo`? That is for more advanced usage where you need to pass some data into the action.
+
+## Advanced `BADMatchAction` Usage
 
