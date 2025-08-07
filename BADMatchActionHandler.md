@@ -116,3 +116,5 @@ You may be wondering, what's a `BADMatchActionInfo`? That is for more advanced u
 
 ## Advanced `BADMatchAction` Usage
 
+See the example implementation for PlayerKilledAction:
+- https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/6ec10fb554239adb67582ae3ab7580a78119c1d7/examples/basic_multiplayer/scripts/match_actions/player_killed_action.gd
