@@ -10,6 +10,7 @@ This plugin provides a simple set of methods to host or join a game, respectivel
 
 Install the extension from the `AssetLib` tab in the Godot editor, search for `BAD Multiplayer`:
 * https://godotengine.org/asset-library/asset/4123
+> Make sure you enable the plugin after installing!
 
 # Overview
 
