@@ -37,8 +37,8 @@ There are two main components that make this plugin work:
 3. [Check out the Getting Started example](https://github.com/BatteryAcid/bad-multiplayer-plugin/tree/main/examples/getting_started)
     - A very straightforward demonstration of how to get multiplayer up and running with the BAD Multiplayer plugin!
 4. [Review the BADMP guide](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMP#guide) to get an idea of the available functionalities
-5. [Check out how to use match actions](#TODO) to execute functionality as needed during the match. 
-    - Like what happens when a player is killed, or when a player respawns, etc.
+5. [Check out how to use match actions](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMatchActionHandler#perform-custom-match-actions) to execute match-meta functionality as needed during the match. 
+    - Like updating scores or hiding a panel when a player is killed or respawned, etc.
 
 
 > [!TIP]
