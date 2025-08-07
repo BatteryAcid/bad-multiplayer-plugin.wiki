@@ -2,7 +2,7 @@ Use the `Documentation` sidebar to navigate the docs
 
 # Motivation
 
-This plugin provides a simple set of methods to host or join a game, respectively, regardless of network type. Eventually, the goal is to support additional network implementations other than ENet, like Noray, Steam, WebSockets, etc. The plugin hides the typical boilerplate needed to manage players connecting and disconnecting from the game, and exposes common functionalities through a simple set of methods.
+This plugin provides a simple set of methods to host or join a game, respectively, regardless of network type. Eventually, the goal is to support additional networking options like Noray, Steam, WebSockets, etc. The plugin hides the typical boilerplate needed to manage players connecting and disconnecting from the game, and exposes common functionalities through a simple set of methods.
 
 - Video guides here: TODO
 
