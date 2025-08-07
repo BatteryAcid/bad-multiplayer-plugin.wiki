@@ -36,7 +36,10 @@ There are two main components that make this plugin work:
 2. [Follow the "Setup" Instructions for BADMatchActionHandler](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMatchActionHandler#setup)
 3. [Check out the Getting Started example](https://github.com/BatteryAcid/bad-multiplayer-plugin/tree/main/examples/getting_started)
     - A very straightforward demonstration of how to get multiplayer up and running with the BAD Multiplayer plugin!
-    
+4. [Review the BADMP guide](https://github.com/BatteryAcid/bad-multiplayer-plugin/wiki/BADMP#guide) to get an idea of the available functionalities
+
+
+
 > [!TIP]
 > To run the examples, clone this project, open the `main_menu` scene for the respective example, and hit the `Run Current Scene` button.
 
