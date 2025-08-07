@@ -73,9 +73,36 @@ This isn't a step-by-step guide, just a review of how `BADMatchActionHandler` _c
   - Use the `BADMP` autoload to retrieve the current state `BADMP.get_match_state()`.
 
 ### 5. Perform custom match actions
-  - TODO
+  - [See section below](#perform-custom-match-actions)
 
 ### 6. Connect menu signals
   - By overriding the `BADMatchActionHandler` with your own script, you have access to your `Game` scene where you may want to connect menu signals like buttons and text labels. 
   - This can be helpful if you want to support in-game actions like "Play Again", "End Game", etc. 
   - [See this in action here](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/examples/basic_multiplayer/scripts/match_action_handler.gd#L14)
+
+***
+
+## Perform custom match actions
+
+Match actions are match related things that can happen during a game, like a player is killed or a player respawned. The idea is to capture match-meta logic for these events, into easily manageable "actions", that can be performed as needed. So not the actual logic for what happens to the player upon being killed, but the match-meta like updating menus, UI elements, and/or keeping track of scores. This is one of the main responsibilities of the `BADMatchActionHandler`. _Maybe I'll rename all this if a better name presents itself..._
+
+## How to create BADMatchActions
+
+One you have setup an implementation of `BADMatchActionHandler` in your game scene, as [detailed above](#setup), you can "register" match actions with the handler. 
+
+> [!IMPORTANT]
+> Match actions are automatically "registered" when added as a child to the `BADMatchActionHandler` node:
+
+- Select your `BADMatchActionHandler` node in the game scene, `Add Child Node`, select `BADMatchAction`
+- Rename it to represent the action like `PlayerRespawnedAction`.
+   - <img width="800" alt="Screenshot 2025-08-07 at 11 12 03 AM" src="https://github.com/user-attachments/assets/5f437733-039e-4155-acfb-45d426ccb9aa" />
+
+- By itself, `BADMatchAction` doesn't do anything, so create a new script, `extend BADMatchAction` and give it a `class_name`. Assign this script to the node you just added. 
+  - Simplest implementation of a `BADMatchAction`:
+  <br><img width="741" alt="Simplest implementation of a BADMatchAction" src="https://github.com/user-attachments/assets/e04c7b5d-e05d-43e7-8b96-4a8fe2c27607" />
+  - Add a signal for the action (that gets emitted behind the scenes when calling `BADMP.perform_match_action(match_action_info: BADMatchActionInfo)`)
+    - Make sure to return that signal inside the overridden `get_action_signal()`
+  - Override the `perform(match_action_info: BADMatchActionInfo)` function with the logic needed for the event. 
+    - This is called automatically when `BADMP.perform_match_action` is called with a action.
+  - In the example above, I'm hiding the match scores panel once the player is respawned back into the game. 
+
