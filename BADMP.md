@@ -76,3 +76,52 @@ if BADMP.is_dedicated_server():
     # NOTE: only supports ENet dedicated server builds
     BADMP.host_game(BADNetworkConnectionConfigs.new(BADMP.AvailableNetworks.ENET, "localhost"))
 ```
+
+***
+
+# Guide
+
+Using the BADMP autoload is the main way to use this plugin. It exposes some common functionality for match based multiplayer games.
+
+### Hosting and Joining Games
+```GDScript
+# Usage documented above
+host_game(network_configs: BADNetworkConnectionConfigs)
+join_game(network_configs: BADNetworkConnectionConfigs)
+```
+
+### Performing Match Actions
+```GDScript
+# Executes the action identified by the passed in BADMatchActionInfo. 
+perform_match_action(match_action_info: BADMatchActionInfo)
+```
+
+### Utilities
+```GDScript
+# State utilities that use the state held by the Match Action Handler implementation
+is_game_over()
+get_match_state()
+set_match_state(state: String)
+is_match_state_active(state_to_check: String) -> bool
+
+# Returns the next spawn location as provided by the Match Action Handler implementation
+# of [get_spawn_point]. So keep that in mind when you override the [get_spawn_point] function.
+# This could be an area of improvement, maybe not rely on the [get_spawn_point].
+get_next_spawn_location(player_name: String)
+
+# Terminates connection and loads the main menu scene.
+exit_gameplay_load_main_menu()
+
+# Check to see if the current build is running as a `Dedicated Server`
+is_dedicated_server()
+
+# TODO: stores the game_id for use with `Noray` or similar systems where you need an ID to join a game.
+# Not currently supported, but stubbed out for future use.
+set_game_id(available_network: AvailableNetworks, game_id: String) 
+
+# There are setter/getter functions for the various managers used behind the scenes. 
+# They can be used if you wish to set a custom implementation of any of the managers.
+
+```
+
+
