@@ -29,7 +29,7 @@ There are two main components that make this plugin work:
 - Assumes game has the following scene flow: 
   - `[MainMenu -> Loading -> Game]`
   - Since this currently is made for match based games, it supports a menu overlay between matches versus changing to a whole new scene.
-
+- Default network is ENet (UDP) and [runs the server on port 8080](https://github.com/BatteryAcid/bad-multiplayer-plugin/blob/main/addons/bad.multiplayer/networks/enet_network.gd)
 ***
 
 # Getting Started
