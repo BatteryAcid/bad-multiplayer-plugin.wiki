@@ -101,8 +101,6 @@ perform_match_action(match_action_info: BADMatchActionInfo)
 # State utilities that use the state held by the Match Action Handler implementation
 is_game_over()
 get_match_state()
-set_match_state(state: String)
-is_match_state_active(state_to_check: String) -> bool
 
 # Returns the next spawn location as provided by the Match Action Handler implementation
 # of [get_spawn_point]. So keep that in mind when you override the [get_spawn_point] function.
